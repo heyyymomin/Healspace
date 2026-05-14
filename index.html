@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HealSpace Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #dbeafe, #eef2ff);
+      text-align: center;
+      padding: 15px;
+    }
+
+    h1 {
+      color: #1e3a8a;
+    }
+
+    .chatbox {
+      width: 95%;
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      height: 450px;
+      overflow-y: auto;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .msg {
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .user {
+      background: #dbeafe;
+      text-align: right;
+    }
+
+    .bot {
+      background: #dcfce7;
+      text-align: left;
+    }
+
+    input {
+      width: 70%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 12px;
+      margin-left: 5px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🌿 HealSpace Pro</h1>
+<p>Your safe emotional support space</p>
+
+<div class="chatbox" id="chatbox"></div>
+
+<input id="input" placeholder="Share your feelings..." />
+<button onclick="send()">Send</button>
+<button onclick="speakLast()">🔊 Speak</button>
+
+<script>
+let lastBotMessage = "";
+
+function send() {
+  let input = document.getElementById("input");
+  let msg = input.value.trim();
+  if (!msg) return;
+
+  let chat = document.getElementById("chatbox");
+
+  chat.innerHTML += `<div class='msg user'>You: ${msg}</div>`;
+
+  let reply = getReply(msg.toLowerCase());
+  lastBotMessage = reply;
+
+  chat.innerHTML += `<div class='msg bot'>HealSpace: ${reply}</div>`;
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function getReply(msg) {
+  if (msg.includes("breakup") || msg.includes("sad")) {
+    return "I’m really sorry you’re going through this. Breakups hurt, but this pain will not stay forever. You will heal step by step.";
+  }
+
+  if (msg.includes("alone")) {
+    return "You are not alone. Even if it feels like that right now, this moment will pass. Stay strong.";
+  }
+
+  if (msg.includes("cry")) {
+    return "It’s okay to cry. It helps release the pain inside. Don’t hold it in.";
+  }
+
+  if (msg.includes("anxious") || msg.includes("stress")) {
+    return "Try slow breathing: inhale 4 seconds, hold 4, exhale 6. You’re safe right now.";
+  }
+
+  return "I hear you. You can tell me more. I’m here to listen and support you.";
+}
+
+// 🔊 Voice feature
+function speakLast() {
+  if (!lastBotMessage) return;
+
+  let speech = new SpeechSynthesisUtterance(lastBotMessage);
+  speech.lang = "en-US";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
